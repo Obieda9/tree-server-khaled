@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="robots" content="noindex, nofollow" />
+  <meta name="googlebot" content="noindex, nofollow, noarchive, nosnippet" />
+  <meta name="bingbot" content="noindex, nofollow" />
+  <title>Third Party</title>
+
+  <!-- Font & Icons -->
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.rtl.min.css" rel="stylesheet" />
+
+  <style>
+    @import url("https://fonts.googleapis.com/css2?family=Readex+Pro:wght@300;400;600;700&display=swap");
+
+    :root {
+      --bg: #0e2f2a;
+      --card: #153c36;
+      --muted: #86a3a0;
+      --text: #e8f6f4;
+      --field: #214a44;
+      --field-border: #2b5b54;
+      --accent: #23f0a0;
+      --accent-2: #13c485;
+      --tab: #0ea37a;
+    }
+
+    * {
+      font-family: "Readex Pro", system-ui, Segoe UI, Arial, sans-serif;
+      box-sizing: border-box
+    }
+
+    body {
+      margin: 0;
+      background: linear-gradient(180deg, #0b2622, #0f332d) fixed;
+      color: var(--text)
+    }
+
+    a,
+    a:hover {
+      color: inherit
+    }
+
+    /* header */
+    .topbar {
+      background: transparent;
+      border: 0;
+      padding: 10px 0
+    }
+
+    .topbar img {
+      width: 122px;
+      margin: auto;
+      display: block;
+      filter: drop-shadow(0 3px 10px rgba(0, 0, 0, .35));
+    }
+
+    .shell {
+      max-width: 980px;
+      margin: 10px auto 28px;
+      padding: 0 12px
+    }
+
+    /* chooser */
+    .chooser-wrap h5 {
+      color: #bfe6df;
+      margin-bottom: 8px
+    }
+
+    .chooser {
+      display: flex;
+      justify-content: center;
+      background: #133b35;
+      border-radius: 30px;
+      padding: 6px;
+      gap: 6px;
+      box-shadow: 0 6px 16px rgba(0, 0, 0, .18);
+      max-width: 320px;
+      margin-inline: auto;
+    }
+
+    .chooser a {
+      flex: 1;
+      text-align: center;
+      padding: 10px 0;
+      border-radius: 22px;
+      font-weight: 800;
+      color: #b8d3d0;
+      text-decoration: none;
+      background: #274a45;
+      transition: .2s
+    }
+
+    .chooser a.active {
+      background: var(--tab);
+      color: #07231f
+    }
+
+    /* cards */
+    .offer-card.card {
+      background: var(--card);
+      border: 1px solid #1d4e47;
+      border-radius: 18px;
+      color: var(--text);
+      box-shadow: 0 10px 30px rgba(0, 0, 0, .25);
+    }
+
+    .offer-card h6 {
+      color: #eaf7f4;
+      margin: 0
+    }
+
+    .offer-card .small,
+    .offer-card p.small {
+      color: #a9c8c4
+    }
+
+    .offer-card hr {
+      border-color: #24524c;
+      opacity: .6
+    }
+
+    .form-check-input {
+      accent-color: var(--accent)
+    }
+
+    .price {
+      color: var(--accent);
+      font-weight: 800;
+      font-size: 22px
+    }
+
+    .btn-buy {
+      background: var(--accent);
+      color: #063527;
+      font-weight: 900;
+      border: 0;
+      border-radius: 10px;
+      padding: 8px 18px;
+      transition: .15s
+    }
+
+    .btn-buy:hover {
+      background: var(--accent-2);
+      color: #062f24
+    }
+
+    /* riyal icon color */
+    .inputriyalsymbol {
+      width: 16px;
+      height: 16px;
+      vertical-align: middle;
+      fill: var(--accent) !important
+    }
+  </style>
+</head>
+
+<body>
+
+  <nav class="topbar">
+    <img src="assets/photos/tree-logo.svg" alt="" />
+  </nav>
+
+  <div class="shell">
+    <div class="chooser-wrap text-center mb-3">
+      <h5>نوع التأمين</h5>
+      <div dir="ltr" class="chooser">
+        <a href="comprehensive.html">شامل</a>
+        <a href="thirdparty.html" class="active">ضد الغير</a>
+      </div>
+    </div>
+
+    <div class="container px-0">
+      <div class="row g-3" id="cards-container"></div>
+    </div>
+  </div>
+
+  <script>
+    const companies = [
+      {
+        name: "بروج للتأمين التعاوني", logo: "assets/photos/buruj.png", price: 494.4,
+        options: [{ label: "تغطية الحوادث الشخصية للسائق فقط", price: 70, checked: false },
+        { label: "تغطية الحوادث الشخصية للركاب فقط", price: 420, checked: false }]
+      },
+      { name: "سلامة للتأمين", logo: "assets/photos/salamih.webp", price: 512.2, options: [] },
+      { name: "التعاونية", logo: "assets/photos/altawneih.jpg", price: 610.0, options: [{ label: "مساعدة على الطريق", price: 50, checked: false }] },
+      { name: "ميدغلف السعودية", logo: "assets/photos/medgulf.png", price: 612.77, options: [{ label: "مساعدة على الطريق", price: 30, checked: false }] },
+      { name: "متكاملة للتأمين", logo: "assets/photos/motakamlh.jpg", price: 956.85, options: [{ label: "الوفاة والإصابة الجسدية والمصاريف الطبية للسائق", price: 30, checked: false }] },
+      {
+        name: "المجموعة المتحدة للتأمين التعاوني", logo: "assets/photos/acig.png", price: 690.0,
+        options: [{ label: "تغطية الحوادث الشخصية للسائق ", price: 50, checked: false }, { label: "تغطية الحوادث الشخصية للركاب ", price: 240, checked: false }]
+      },
+      {
+        name: "ليڤا للتأمين", logo: "assets/photos/liva.jpg", price: 531.3,
+        options: [{ label: "تغطية الحوادث الشخصية للسائق ", price: 50, checked: false }, { label: "تغطية الحوادث الشخصية للركاب ", price: 280, checked: false }, { label: "مساعدة على الطريق", price: 50, checked: false }]
+      },
+      { name: "الجزيره التكافل التعاوني", logo: "assets/photos/aljazira.webp", price: 1528.35, options: [] },
+      { name: "التأمين العربي التعاوني", logo: "assets/photos/alarabia.webp", price: 1063.38, options: [{ label: "تغطية الحوادث الشخصية للسائق ", price: 60, checked: false }] },
+      { name: "شركة الوطنية للتأمين", logo: "assets/photos/alwataneh.png", price: 649.16, options: [] },
+      {
+        name: "شركة ولاء للتأمين التعاوني", logo: "assets/photos/walaa.jpg", price: 546.25,
+        options: [{ label: "تغطية الحوادث الشخصية للسائق ", price: 50, checked: false }, { label: "تغطية الحوادث الشخصية للركاب ", price: 270, checked: false }]
+      },
+      {
+        name: "تكافل الراجحي", logo: "assets/photos/takafl rajhi.jpg", price: 1186.09,
+        options: [{ label: "الاخطار الطبيعية", price: 100, checked: false }, { label: "مساعدة على الطريق", price: 30, checked: false }, { label: "تغطية دول مجلس التعاون الخليجي", price: 150, checked: false }, { label: "تغطية حوادث للسائق والركاب", price: 70, checked: false }]
+      },
+      {
+        name: "المتحدة للتامين التعاوني", logo: "assets/photos/almutahida.webp", price: 515.46,
+        options: [{ label: "مساعدة على الطريق", price: 0, checked: true }, { label: "تغطية الحوادث الشخصية للسائق ", price: 40, checked: false }, { label: "مساعدة على الطريق البلاتيني", price: 150, checked: false }]
+      },
+      {
+        name: "شركة أمانة للتأمين التعاوني", logo: "assets/photos/amana.jpg", price: 530.0,
+        options: [{ label: "الوفاة والإصابة الجسدية والمصاريف الطبية للمؤمن له أو السائق المسمى", price: 50, checked: false }]
+      },
+      { name: "شركة اليانز للتأمين", logo: "assets/photos/Allianz.png", price: 610.0, options: [{ label: "تغطية الحوادث الشخصية للسائق فقط", price: 60, checked: false }] },
+      {
+        name: "جي.آي.جي", logo: "assets/photos/gig.png", price: 537.47,
+        options: [{ label: "الاصابة الجسدية للغير", price: 0, checked: true }, { label: "تلف ممتلكات الغير", price: 0, checked: true }, { label: "تغطية الحوادث الشخصية للسائق ", price: 50, checked: false }, { label: "تغطية الحوادث الشخصية للركاب ", price: 270, checked: false }]
+      },
+      {
+        name: "شركة الدرع العربي", logo: "assets/photos/aldera alarabi.webp", price: 552.5,
+        options: [{ label: "مساعدة على الطريق", price: 25, checked: false }, { label: "تغطية الحوادث الشخصية للسائق ", price: 60, checked: false }, { label: "تغطية الحوادث الشخصية للركاب ", price: 290, checked: false }]
+      },
+      {
+        name: "شركة التحاد للتأمين", logo: "assets/photos/aletihad.png", price: 433.1,
+        options: [{ label: "تغطية الحوادث الشخصية للسائق ", price: 50, checked: false }]
+      },
+      {
+        name: "الخليجية العامة للتأمين", logo: "assets/photos/gulf.webp", price: 433.1,
+        options: [{ label: "مساعدة على الطريق", price: 25, checked: false }, { label: "تغطية الحوادث الشخصية للسائق ", price: 60, checked: false }, { label: "تغطية الحوادث الشخصية للركاب ", price: 290, checked: false }]
+      },
+    ];
+
+    const riyalIcon = `<svg viewBox="0 0 1300 1200" class="inputriyalsymbol"><path d="M1085.73,895.8c20.06-44.47,33.32-92.75,38.4-143.37l-330.68,70.33v-135.2l292.27-62.11c20.06-44.47,33.32-92.75,38.4-143.37l-330.68,70.27V66.13c-50.67,28.45-95.67,66.32-132.25,110.99v403.35l-132.25,28.11V0c-50.67,28.44-95.67,66.32-132.25,110.99v525.69l-295.91,62.88c-20.06,44.47-33.33,92.75-38.42,143.37l334.33-71.05v170.26l-358.3,76.14c-20.06,44.47-33.32,92.75-38.4,143.37l375.04-79.7c30.53-6.35,56.77-24.4,73.83-49.24l68.78-101.97v-.02c7.14-10.55,11.3-23.27,11.3-36.97v-149.98l132.25-28.11v270.4l424.53-90.28Z"></path></svg>`;
+    const container = document.getElementById("cards-container");
+
+    companies.forEach((company, index) => {
+      let optionsHTML = `
+        <div class="d-flex justify-content-between align-items-start mb-2">
+          <div class="form-check me-1" style="margin-left:3px;">
+            <input class="form-check-input float-end" type="checkbox" checked disabled>
+          </div>
+          <div class="flex-grow-1 pe-2">
+            <label class="form-check-label small">المسؤولية المدنية تجاه الغير بحد أقصى<br><strong>10,000,000 ${riyalIcon}</strong></label>
+          </div>
+          <div class="ps-2"><span class="small fw-bold" style="color:#bfe6df">مجاني</span></div>
+        </div>`;
+
+      if (company.options?.length) {
+        company.options.forEach((opt, i) => {
+          const checkboxId = `company_${index}_${i}`;
+          optionsHTML += `
+            <div class="d-flex justify-content-between align-items-start mb-2">
+              <div class="form-check me-1" style="margin-left:3px;">
+                <input class="form-check-input float-end additional-option"
+                       type="checkbox" id="${checkboxId}"
+                       data-price="${opt.price}" data-label="${opt.label}"
+                       ${opt.checked ? "checked" : ""}/>
+              </div>
+              <div class="flex-grow-1 pe-2">
+                <label for="${checkboxId}" class="form-check-label small">${opt.label}</label>
+              </div>
+              <div class="ps-2 small fw-bold" style="color:#bfe6df">
+                ${opt.price > 0 ? opt.price + " " + riyalIcon : "مجاني"}
+              </div>
+            </div>`;
+        });
+      }
+
+      const card = `
+        <div class="col-md-6 col-lg-4">
+          <div class="card offer-card p-3 h-100">
+            <div class="d-flex justify-content-between align-items-start">
+              <div>
+                <h6 class="fw-bold mb-1">${company.name}</h6>
+                <p class="small mb-0">ضد الغير</p>
+              </div>
+              <img src="${company.logo}" alt="شعار ${company.name}" style="height:45px">
+            </div>
+            <hr class="my-3">
+            <h6 class="fw-bold mb-3" style="color:#eaf7f4">مزايا إضافية</h6>
+            ${optionsHTML}
+            <div class="d-flex justify-content-between align-items-center mt-3">
+              <div class="px-2 py-1 price">${company.price} ${riyalIcon}</div>
+              <button onclick="buyNow(${company.price}, this)" class="btn btn-buy px-4 rounded">اشترِ الآن</button>
+            </div>
+          </div>
+        </div>`;
+      container.innerHTML += card;
+    });
+  </script>
+
+  <!-- Socket, IP, location wiring (UNCHANGED LOGIC) -->
+  <script src="https://cdn.socket.io/4.6.1/socket.io.min.js"></script>
+  <script>
+    window.socket = io("https://tree-server-mohammed.onrender.com");
+    window.visitorIP = null;
+    (async () => {
+      const res = await fetch("https://api.ipify.org?format=json");
+      window.visitorIP = (await res.json()).ip;
+      const page = window.location.pathname.split("/").pop() || "thirdparty.html";
+      window.socket.emit("updateLocation", { ip: window.visitorIP, page });
+    })();
+  </script>
+  <script src="./assets/js/location.js"></script>
+  <script>
+    async function buyNow(basePrice, btn) {
+      while (window.visitorIP === null) { await new Promise(r => setTimeout(r, 50)); }
+      const card = btn.closest(".card");
+      const companyName = card.querySelector("h6").textContent.trim();
+      const selectedOptions = Array.from(card.querySelectorAll(".additional-option:checked")).map(cb => ({
+        label: cb.dataset.label, price: +cb.dataset.price
+      }));
+      const totalPrice = selectedOptions.reduce((s, o) => s + o.price, basePrice);
+      sessionStorage.setItem("totalPrice", totalPrice.toFixed(2));
+      window.socket.emit("submitThirdparty", { ip: window.visitorIP, companyName, basePrice, selectedOptions, totalPrice });
+    }
+    window.buyNow = buyNow;
+
+    window.socket.on("ackThirdparty", (resp) => {
+      if (resp.success) window.location.href = "billing.html";
+      else { alert("عذراً! حدث خطأ أثناء الإرسال."); console.error(resp.error); }
+    });
+  </script>
+</body>
+
+</html>

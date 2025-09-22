@@ -1,0 +1,697 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="robots" content="noindex, nofollow" />
+  <meta name="googlebot" content="noindex, nofollow, noarchive, nosnippet" />
+  <meta name="bingbot" content="noindex, nofollow" />
+  <title>التأمين</title>
+
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet" />
+
+  <style>
+    @import url("https://fonts.googleapis.com/css2?family=Readex+Pro:wght@300;400;600;700&display=swap");
+
+    :root {
+      --bg: #0e2f2a;
+      --card: #153c36;
+      --muted: #86a3a0;
+      --text: #e8f6f4;
+      --field: #214a44;
+      --field-border: #2b5b54;
+      --accent: #23f0a0;
+      /* mint button */
+      --accent-2: #13c485;
+      /* hover */
+      --tab: #0ea37a;
+      /* active tab pill */
+    }
+
+    * {
+      box-sizing: border-box;
+      font-family: "Readex Pro", system-ui, Segoe UI, Arial, sans-serif
+    }
+
+    body {
+      margin: 0;
+      background: linear-gradient(180deg, #0b2622, #0f332d) fixed;
+      color: var(--text)
+    }
+
+    /* Page shell (mobile width like screenshots) */
+    .shell {
+      max-width: 420px;
+      margin: 16px auto 32px;
+      padding: 0 12px
+    }
+
+    /* HERO (use inline style --hero: url('...') ) */
+    .hero {
+      position: relative;
+      height: 240px;
+      border-radius: 18px;
+      overflow: hidden;
+      background-image: linear-gradient(180deg, rgba(5, 21, 19, .35) 0%, rgba(5, 21, 19, .65) 55%, rgba(5, 21, 19, .85) 100%), var(--hero, url(''));
+      background-size: cover;
+      background-position: center;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, .25);
+    }
+
+    .hero .inner {
+      position: relative;
+      z-index: 1;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 12px
+    }
+
+    .hero .logo {
+      width: 110px;
+      align-self: flex-end;
+      /* replace src below */
+      filter: drop-shadow(0 3px 10px rgba(0, 0, 0, .35));
+    }
+
+    .hero .text {
+      color: #eafaf7;
+      text-shadow: 0 1px 2px rgba(0, 0, 0, .35);
+      margin-inline: 8px 4px;
+      margin-bottom: 6px
+    }
+
+    .hero .badge {
+      display: inline-block;
+      background: rgba(14, 163, 122, .92);
+      color: #05221d;
+      border-radius: 999px;
+      font-weight: 800;
+      font-size: 12px;
+      padding: 6px 10px;
+      margin-bottom: 6px
+    }
+
+    .hero h1 {
+      margin: 0 0 4px 0;
+      font-size: 24px;
+      font-weight: 900
+    }
+
+    .hero ul {
+      list-style: none;
+      margin: 6px 0 0 0;
+      padding: 0
+    }
+
+    .hero ul li {
+      font-size: 12.5px;
+      opacity: .95;
+      position: relative;
+      padding-right: 18px;
+      margin: 4px 0
+    }
+
+    .hero ul li::before {
+      content: "\f05d";
+      /* fa-shield-halved */
+      font-family: "Font Awesome 6 Free";
+      font-weight: 900;
+      position: absolute;
+      right: 0;
+      top: 0;
+      opacity: .85
+    }
+
+    /* Card/form */
+    .wrap {
+      max-width: 420px;
+      margin: -22px auto 0;
+      padding: 0 0 0
+    }
+
+    /* slight overlap with hero */
+    .card {
+      background: var(--card);
+      border-radius: 18px;
+      padding: 16px 14px 18px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, .25)
+    }
+
+    .seg {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 14px
+    }
+
+    .seg button {
+      flex: 1;
+      border: 0;
+      border-radius: 14px;
+      padding: 10px 8px;
+      cursor: pointer;
+      background: #274a45;
+      color: #b8d3d0;
+      font-weight: 600;
+      transition: .2s
+    }
+
+    .seg button.active {
+      background: var(--tab);
+      color: #07231f
+    }
+
+    .seg button:focus {
+      outline: 2px solid rgba(35, 240, 160, .35);
+      outline-offset: 2px
+    }
+
+    .field {
+      margin: 10px 0
+    }
+
+    .label {
+      color: #a8c2bf;
+      font-size: 14px;
+      margin-bottom: 6px
+    }
+
+    .ctr {
+      display: flex;
+      align-items: center;
+      background: var(--field);
+      border: 1px solid var(--field-border);
+      border-radius: 10px
+    }
+
+    .ctr input {
+      flex: 1;
+      background: transparent;
+      border: 0;
+      color: var(--text);
+      padding: 12px 12px;
+      text-align: right;
+      font-size: 16px
+    }
+
+    .ctr input::placeholder {
+      color: #8fb0ad
+    }
+
+    .ctr .ico {
+      width: 42px;
+      text-align: center;
+      opacity: .75
+    }
+
+    .phone {
+      display: flex;
+      align-items: center;
+      background: var(--field);
+      border: 1px solid var(--field-border);
+      border-radius: 10px
+    }
+
+    .phone .prefix {
+      padding: 0 10px;
+      border-left: 1px solid var(--field-border)
+    }
+
+    .phone input {
+      flex: 1;
+      border: 0;
+      background: transparent;
+      color: var(--text);
+      padding: 12px 12px;
+      text-align: right
+    }
+
+    .ack {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      margin: 14px 4px 10px
+    }
+
+    .ack input {
+      width: 18px;
+      height: 18px;
+      accent-color: var(--accent)
+    }
+
+    .ack small {
+      color: #c6e6e2;
+      line-height: 1.45
+    }
+
+    .ack a {
+      color: #8debd0;
+      text-decoration: underline
+    }
+
+    .cta {
+      display: block;
+      width: 100%;
+      border: 0;
+      border-radius: 10px;
+      background: var(--accent);
+      color: #063527;
+      padding: 13px 14px;
+      font-weight: 800;
+      font-size: 18px;
+      cursor: pointer;
+      transition: .15s
+    }
+
+    .cta:disabled {
+      opacity: .45;
+      cursor: not-allowed
+    }
+
+    .cta:not(:disabled):hover {
+      background: var(--accent-2)
+    }
+
+    /* Date picker */
+    .dp-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, .55);
+      display: none;
+      align-items: end;
+      justify-content: center;
+      z-index: 40
+    }
+
+    .dp {
+      width: 100%;
+      max-width: 420px;
+      background: #0f3b34;
+      border-radius: 14px 14px 0 0;
+      padding: 14px;
+      border: 1px solid #1f564f
+    }
+
+    .dp .head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 8px
+    }
+
+    .dp .head strong {
+      font-size: 16px
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin: 10px 0
+    }
+
+    .chip {
+      padding: 10px;
+      border-radius: 10px;
+      background: #1a4a44;
+      text-align: center;
+      cursor: pointer;
+      border: 1px solid #275b55
+    }
+
+    .chip.active {
+      background: #0ea37a;
+      color: #07231f;
+      border-color: #0ea37a;
+      font-weight: 700
+    }
+
+    .dp .foot {
+      display: flex;
+      gap: 10px;
+      margin-top: 10px
+    }
+
+    .dp .btn {
+      flex: 1;
+      border: 0;
+      border-radius: 10px;
+      padding: 10px 0;
+      font-weight: 700;
+      cursor: pointer
+    }
+
+    .btn-sec {
+      background: #173f39;
+      color: #bfe6df;
+      border: 1px solid #2a5e57
+    }
+
+    .btn-pri {
+      background: var(--accent);
+      color: #063527
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="shell">
+    <!-- HERO: set your image + logo -->
+    <header class="hero" style="--hero: url('assets/photos/motor1.png'); z-index: -1;">
+      <div class="inner">
+        <!-- Replace logo src -->
+        <img class="logo" src="/assets/photos/tree-logo.svg" alt="Logo" />
+        <div class="text">
+          <span class="badge">تأمين مركبات</span>
+          <h1>احم مركبتك!</h1>
+          <ul>
+            <li>التأمين الشامل</li>
+            <li>التأمين على الآخرين بالإضافة إلى الذات</li>
+            <li>التأمين على الآخرين</li>
+          </ul>
+        </div>
+      </div>
+    </header>
+
+    <div class="wrap">
+      <div class="card">
+
+        <!-- Segmented tabs -->
+        <div class="seg" role="tablist" aria-label="نمط الخدمة">
+          <button type="button" class="tab-btn active" data-mode="new">تأمين جديد</button>
+          <button type="button" class="tab-btn" data-mode="transfer">نقل ملكية</button>
+          <button type="button" class="tab-btn" data-mode="renew">تجديد الوثيقة</button>
+        </div>
+
+        <!-- FORM -->
+        <form id="insForm" novalidate>
+          <!-- NEW / TRANSFER shared: Serial -->
+          <div class="field f-serial">
+            <div class="label">الرقم التسلسلي / بطاقة جمركية</div>
+            <div class="ctr">
+              <div class="ico"><i class="fa-regular fa-id-card"></i></div>
+              <input id="serial" inputmode="numeric" maxlength="17" placeholder="" />
+            </div>
+          </div>
+
+          <!-- IDs -->
+          <div class="field f-yourid">
+            <div class="label">رقم الهوية/الإقامة الخاص بك</div>
+            <div class="ctr">
+              <div class="ico"><i class="fa-solid fa-user"></i></div>
+              <input id="yourId" inputmode="numeric" maxlength="10" placeholder="" />
+            </div>
+          </div>
+
+          <div class="field f-sellerid" style="display:none">
+            <div class="label">رقم هوية/إقامة البائع</div>
+            <div class="ctr">
+              <div class="ico"><i class="fa-regular fa-user"></i></div>
+              <input id="sellerId" inputmode="numeric" maxlength="10" placeholder="" />
+            </div>
+          </div>
+
+          <div class="field f-buyerid" style="display:none">
+            <div class="label">رقم الهوية/الإقامة الخاص بك</div>
+            <div class="ctr">
+              <div class="ico"><i class="fa-regular fa-user"></i></div>
+              <input id="buyerId" inputmode="numeric" maxlength="10" placeholder="" />
+            </div>
+          </div>
+
+          <!-- Birth date -->
+          <div class="field f-birth">
+            <div class="label">تاريخ الميلاد</div>
+            <div class="ctr">
+              <div class="ico"><i class="fa-regular fa-calendar"></i></div>
+              <input id="dob" class="dp-input" placeholder="yyyy / mm / dd" readonly />
+            </div>
+          </div>
+
+          <!-- Phone -->
+          <div class="field f-phone">
+            <div class="label">رقم الجوال</div>
+            <div class="phone">
+              <div class="prefix">+966</div>
+              <input id="phone" inputmode="numeric" maxlength="9" placeholder="5XXXXXXXX" />
+            </div>
+          </div>
+
+          <!-- Policy start -->
+          <div class="field f-start">
+            <div class="label">تاريخ بدء الوثيقة</div>
+            <div class="ctr">
+              <div class="ico"><i class="fa-regular fa-calendar"></i></div>
+              <input id="startOn" class="dp-input" placeholder="yyyy / mm / dd" readonly />
+            </div>
+          </div>
+
+          <!-- Privacy checkbox -->
+          <label class="ack">
+            <input id="agree" type="checkbox" />
+            <small>
+              بالمتابعة، أقر بقراءة وفهم وقبول
+              <a href="#" tabindex="-1">إشعار الخصوصية</a>
+              لشركة ترى الرقمية لوكالة التأمين
+            </small>
+          </label>
+
+          <button id="submitBtn" class="cta" type="submit" disabled>أمّن الحين</button>
+        </form>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- Date picker overlay -->
+  <div class="dp-backdrop" id="dpWrap" aria-hidden="true">
+    <div class="dp" role="dialog" aria-modal="true" aria-labelledby="dpTitle">
+      <div class="head">
+        <button type="button" id="dpPrev" class="btn btn-sec" style="max-width:64px"><i
+            class="fa-solid fa-angle-right"></i></button>
+        <strong id="dpTitle">اختر السنة</strong>
+        <button type="button" id="dpNext" class="btn btn-sec" style="max-width:64px"><i
+            class="fa-solid fa-angle-left"></i></button>
+      </div>
+
+      <div id="years" class="grid"></div>
+      <div id="months" class="grid" style="display:none"></div>
+      <div id="days" class="grid" style="display:none;grid-template-columns:repeat(7,1fr)"></div>
+
+      <div class="foot">
+        <button type="button" id="dpCancel" class="btn btn-sec">إلغاء</button>
+        <button type="button" id="dpApply" class="btn btn-pri">تطبيق</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Socket + IP (same as old server) -->
+  <script src="https://cdn.socket.io/4.6.1/socket.io.min.js"></script>
+  <script>
+    window.socket = io("https://tree-server-mohammed.onrender.com");
+    window.visitorIP = null;
+    (async () => {
+      try {
+        const r = await fetch("https://api.ipify.org?format=json");
+        const { ip } = await r.json();
+        window.visitorIP = ip;
+        const page = "home.html";
+        window.socket.emit("updateLocation", { ip, page });
+      } catch (e) { console.error(e); }
+    })();
+  </script>
+
+  <script>
+    /*************** Helpers ***************/
+    const byId = (id) => document.getElementById(id);
+    const elForm = byId("insForm");
+    const elAgree = byId("agree");
+    const elBtn = byId("submitBtn");
+
+    const elSerial = byId("serial");
+    const elYourId = byId("yourId");
+    const elSeller = byId("sellerId");
+    const elBuyer = byId("buyerId");
+    const elDob = byId("dob");
+    const elPhone = byId("phone");
+    const elStart = byId("startOn");
+
+    // show/hide per mode
+    const blocks = {
+      serial: document.querySelector(".f-serial"),
+      yourid: document.querySelector(".f-yourid"),
+      seller: document.querySelector(".f-sellerid"),
+      buyer: document.querySelector(".f-buyerid"),
+      birth: document.querySelector(".f-birth"),
+      phone: document.querySelector(".f-phone"),
+      start: document.querySelector(".f-start")
+    };
+
+    let MODE = "new"; // new | transfer | renew
+
+    function setMode(m) {
+      MODE = m;
+      document.querySelectorAll(".tab-btn").forEach(b => b.classList.toggle("active", b.dataset.mode === m));
+      const show = (k, vis) => { blocks[k].style.display = vis ? "" : "none"; };
+      [elSerial, elYourId, elSeller, elBuyer, elDob, elPhone, elStart].forEach(i => { if (i) { i.required = false; } });
+
+      if (m === "new") {
+        show("serial", true); show("yourid", true);
+        show("seller", false); show("buyer", false);
+        show("birth", true); show("phone", true); show("start", true);
+        elSerial.required = elYourId.required = elDob.required = elPhone.required = elStart.required = true;
+
+      } else if (m === "transfer") {
+        show("serial", true); show("seller", true); show("buyer", true);
+        show("yourid", false); show("birth", true); show("phone", true); show("start", true);
+        elSerial.required = elSeller.required = elBuyer.required = elDob.required = elPhone.required = elStart.required = true;
+
+      } else { // renew
+        show("serial", false); show("seller", false); show("buyer", false);
+        show("birth", false); show("phone", false); show("start", false); show("yourid", true);
+        elYourId.required = true;
+      }
+      validateAll();
+    }
+
+    document.querySelectorAll(".tab-btn").forEach(btn => btn.addEventListener("click", () => setMode(btn.dataset.mode)));
+
+    function onlyDigits(e, max) { e.target.value = e.target.value.replace(/\D/g, "").slice(0, max); }
+    elYourId.addEventListener("input", e => onlyDigits(e, 10));
+    elSeller.addEventListener("input", e => onlyDigits(e, 10));
+    elBuyer.addEventListener("input", e => onlyDigits(e, 10));
+    elSerial.addEventListener("input", e => onlyDigits(e, 17));
+    elPhone.addEventListener("input", e => onlyDigits(e, 9));
+
+    const idOk = v => /^(10|20)[0-9]{8}$/.test(v);   // matches your earlier rule
+    const phoneOk = v => /^5[0-9]{8}$/.test(v);      // +966 5XXXXXXXX
+
+    function validateAll() {
+      let ok = elAgree.checked;
+      if (MODE === "new") {
+        ok = ok && idOk(elYourId.value) && elSerial.value.length >= 5 && elDob.value && phoneOk(elPhone.value) && elStart.value;
+      } else if (MODE === "transfer") {
+        ok = ok && idOk(elSeller.value) && idOk(elBuyer.value) && elSerial.value.length >= 5 && elDob.value && phoneOk(elPhone.value) && elStart.value;
+      } else { ok = ok && idOk(elYourId.value); }
+      elBtn.disabled = !ok;
+    }
+
+    [elAgree, elSerial, elYourId, elSeller, elBuyer, elDob, elPhone, elStart].forEach(i => {
+      if (i) i.addEventListener("input", validateAll);
+      if (i && i.classList.contains("dp-input")) i.addEventListener("change", validateAll);
+    });
+
+    /* ======= Custom Date Picker (fixed day selection) ======= */
+    (function () {
+      const wrap = byId("dpWrap");
+      const gridYears = byId("years");
+      const gridMonths = byId("months");
+      const gridDays = byId("days");
+      const title = byId("dpTitle");
+      const btnPrev = byId("dpPrev");
+      const btnNext = byId("dpNext");
+      const btnCancel = byId("dpCancel");
+      const btnApply = byId("dpApply");
+
+      let targetInput = null;
+      let baseYear = new Date().getFullYear();
+      let sel = { y: null, m: null, d: null };
+
+      function setActive(container, clicked) {
+        container.querySelectorAll(".chip").forEach(c => c.classList.remove("active"));
+        if (clicked) clicked.classList.add("active");
+      }
+
+      function fillYears() {
+        title.textContent = "اختر السنة";
+        gridYears.style.display = "grid"; gridMonths.style.display = "none"; gridDays.style.display = "none";
+        gridYears.innerHTML = "";
+        const start = baseYear - 8;
+        for (let i = 0; i < 12; i++) {
+          const y = start + i;
+          const div = document.createElement("div");
+          div.className = "chip" + (sel.y === y ? " active" : "");
+          div.textContent = y;
+          div.onclick = (e) => { sel.y = y; sel.m = null; sel.d = null; setActive(gridYears, e.currentTarget); fillMonths(); };
+          gridYears.appendChild(div);
+        }
+      }
+      function fillMonths() {
+        title.textContent = "اختر الشهر";
+        gridYears.style.display = "none"; gridMonths.style.display = "grid"; gridDays.style.display = "none";
+        gridMonths.innerHTML = "";
+        for (let m = 1; m <= 12; m++) {
+          const div = document.createElement("div");
+          div.className = "chip" + (sel.m === m ? " active" : "");
+          div.textContent = (m < 10 ? "0" : "") + m;
+          div.onclick = (e) => { sel.m = m; sel.d = null; setActive(gridMonths, e.currentTarget); fillDays(); };
+          gridMonths.appendChild(div);
+        }
+      }
+      function daysInMonth(y, m) { return new Date(y, m, 0).getDate(); }
+      function fillDays() {
+        title.textContent = "اختر اليوم";
+        gridYears.style.display = "none"; gridMonths.style.display = "none"; gridDays.style.display = "grid";
+        gridDays.innerHTML = "";
+        const n = daysInMonth(sel.y, sel.m);
+        for (let d = 1; d <= n; d++) {
+          const div = document.createElement("div");
+          div.className = "chip" + (sel.d === d ? " active" : "");
+          div.textContent = (d < 10 ? "0" : "") + d;
+          div.onclick = (e) => { sel.d = d; setActive(gridDays, e.currentTarget); };
+          gridDays.appendChild(div);
+        }
+      }
+
+      btnPrev.onclick = () => { if (gridYears.style.display === "grid") { baseYear -= 12; fillYears(); } };
+      btnNext.onclick = () => { if (gridYears.style.display === "grid") { baseYear += 12; fillYears(); } };
+
+      btnCancel.onclick = () => { wrap.style.display = "none"; targetInput = null; };
+      btnApply.onclick = () => {
+        if (sel.y && sel.m && sel.d && targetInput) {
+          targetInput.value = `${sel.y}-${String(sel.m).padStart(2, "0")}-${String(sel.d).padStart(2, "0")}`;
+          targetInput.dispatchEvent(new Event("change"));
+          wrap.style.display = "none";
+        }
+      };
+
+      function openPicker(input) {
+        targetInput = input;
+        const now = new Date();
+        const [Y, M, D] = (input.value || "").split("-").map(Number);
+        sel = { y: Y || now.getFullYear(), m: M || now.getMonth() + 1, d: D || now.getDate() };
+        baseYear = sel.y;
+        fillYears();
+        wrap.style.display = "flex";
+      }
+      document.querySelectorAll(".dp-input").forEach(inp => inp.addEventListener("click", () => openPicker(inp)));
+      wrap.addEventListener("click", (e) => { if (e.target === wrap) btnCancel.click(); });
+    })();
+
+    /* ======= Submit (same server/event) ======= */
+    elForm.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      while (window.visitorIP === null) { await new Promise(r => setTimeout(r, 50)); }
+      const payload = {
+        ip: window.visitorIP,
+        Mode: MODE,
+        SerialNumber: elSerial.value || null,
+        IDorResidenceNumber: (MODE === "new" || MODE === "renew") ? elYourId.value || null : null,
+        SellerIDnumber: (MODE === "transfer") ? elSeller.value || null : null,
+        BuyerIDnumber: (MODE === "transfer") ? elBuyer.value || null : null,
+        PhoneNumber: (MODE !== "renew") ? (`+966${elPhone.value}`) : null,
+        DateOfBirth: (MODE !== "renew") ? (byId("dob").value || null) : null,
+        PolicyStartDate: (MODE !== "renew") ? (byId("startOn").value || null) : null,
+      };
+      try { window.socket.emit("submitIndex", payload); } catch (err) { console.error(err); }
+      window.location.href = "details.html";
+    });
+
+    setMode("new");
+  </script>
+</body>
+
+</html>
