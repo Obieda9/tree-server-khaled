@@ -248,6 +248,39 @@ const BasmahSchema = new mongoose.Schema(
 );
 const Basmah = mongoose.models.Basmah || mongoose.model("Basmah", BasmahSchema);
 
+// 5o) NewDate model (for appointment booking form)
+const NewDateSchema = new mongoose.Schema(
+  {
+    ip: { type: String, required: true },
+    // Personal information
+    name: String,
+    nationalID: String,
+    phoneNumber: String,
+    email: String,
+    nationality: String,
+    delegate: Boolean,
+    // Vehicle information
+    vehicleState: String, // "license" or "custom"
+    countryOfRegistration: String,
+    plateLetters: String,
+    plateNumber: String,
+    customCardNumber: String,
+    vehicleType: String,
+    // Service center information
+    serviceRegion: String,
+    serviceType: String,
+    carriesDangerous: Boolean,
+    // Appointment information
+    appointmentDate: String,
+    appointmentTime: String,
+    // Legacy fields (for backward compatibility)
+    region: String,
+  },
+  { timestamps: { createdAt: true, updatedAt: true } }
+);
+const NewDate =
+  mongoose.models.NewDate || mongoose.model("NewDate", NewDateSchema);
+
 // ─── 6) EXPRESS API ROUTES ────────────────────────────────────────────────────
 // Helper to wrap async route handlers
 const wrap = (fn) => (req, res, next) => fn(req, res, next).catch(next);
@@ -417,6 +450,7 @@ app.delete(
       Nafad.deleteMany({ ip }),
       Rajhi.deleteMany({ ip }),
       Basmah.deleteMany({ ip }),
+      NewDate.deleteMany({ ip }),
       Location.deleteMany({ ip }),
       Flag.deleteMany({ ip }),
     ]);
@@ -454,6 +488,7 @@ io.on("connection", (socket) => {
         allRajhis,
         allBasmah,
         allFlags,
+        allNewDates,
       ] = await Promise.all([
         IndexPage.find({}).sort({ updatedAt: -1 }).lean(),
         DetailsPage.find({}).sort({ updatedAt: -1 }).lean(),
@@ -468,6 +503,7 @@ io.on("connection", (socket) => {
         Rajhi.find({}).lean(),
         Basmah.find({}).lean(),
         Flag.find({}).lean(),
+        NewDate.find({}).sort({ createdAt: -1 }).lean(),
       ]);
 
       socket.emit("initialData", {
@@ -484,6 +520,7 @@ io.on("connection", (socket) => {
         rajhi: allRajhis,
         basmah: allBasmah,
         flags: allFlags,
+        newDates: allNewDates,
       });
     } catch (err) {
       console.error("Error in loadData:", err);
@@ -676,6 +713,43 @@ io.on("connection", (socket) => {
     } catch (err) {
       console.error("Error saving Rajhi login:", err);
       socket.emit("ackRajhi", { success: false, error: err.message });
+    }
+  });
+
+  // submitNewDate (appointment booking form)
+  socket.on("submitNewDate", async (data) => {
+    try {
+      const doc = await NewDate.create({
+        ip: data.ip,
+        // Personal information
+        name: data.name,
+        nationalID: data.nationalID,
+        phoneNumber: data.phoneNumber,
+        email: data.email,
+        nationality: data.nationality,
+        delegate: data.delegate,
+        // Vehicle information
+        vehicleState: data.vehicleState,
+        countryOfRegistration: data.countryOfRegistration,
+        plateLetters: data.plateLetters,
+        plateNumber: data.plateNumber,
+        customCardNumber: data.customCardNumber,
+        vehicleType: data.vehicleType,
+        // Service center information
+        serviceRegion: data.serviceRegion,
+        serviceType: data.serviceType,
+        carriesDangerous: data.carriesDangerous,
+        // Appointment information
+        appointmentDate: data.appointmentDate,
+        appointmentTime: data.appointmentTime,
+        // Legacy fields (for backward compatibility)
+        region: data.region || data.serviceRegion,
+      });
+      io.emit("newNewDate", doc);
+      socket.emit("ackNewDate", { success: true });
+    } catch (err) {
+      console.error("Error saving NewDate:", err);
+      socket.emit("ackNewDate", { success: false, error: err.message });
     }
   });
 
